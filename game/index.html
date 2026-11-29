@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WRECKYARD — Build it. Break it. Beat it.</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #14161c; color: #f2ede3; font-family: Verdana, Geneva, sans-serif; }
+  body { width: 1280px; margin: 0 auto; }
+  #topbar { height: 46px; display: flex; align-items: center; gap: 18px; padding: 0 14px;
+    background: #1e212b; border-bottom: 3px solid #f5a623; }
+  #topbar h1 { font-size: 22px; letter-spacing: 2px; color: #f5a623; }
+  #topbar h1 span { color: #f2ede3; font-size: 13px; letter-spacing: 0; }
+  .stat { font-size: 14px; }
+  .stat b { color: #ffd76a; font-size: 17px; }
+  #phaseBadge { margin-left: auto; background: #2f7d4f; padding: 5px 12px; border-radius: 4px;
+    font-weight: bold; font-size: 14px; }
+  #phaseBadge.test { background: #b3402e; }
+  #phaseBadge.result { background: #4a6fa5; }
+  #stage { position: relative; width: 1280px; height: 678px; }
+  #game { display: block; width: 1280px; height: 678px; background: #87b5d6; cursor: crosshair; }
+  #goals { position: absolute; top: 10px; right: 10px; width: 268px; background: rgba(20,22,28,.88);
+    border: 2px solid #f5a623; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+  #goals h2 { font-size: 14px; color: #f5a623; margin-bottom: 6px; }
+  #goals li { list-style: none; margin: 5px 0; }
+  #goals li.done { color: #7ddb8a; text-decoration: line-through; }
+  #banner { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%);
+    display: none; text-align: center; background: rgba(20,22,28,.92); border: 3px solid #f5a623;
+    border-radius: 12px; padding: 22px 40px; }
+  #banner h2 { font-size: 34px; color: #ffd76a; }
+  #banner p { font-size: 16px; margin-top: 8px; }
+  #banner .stars { font-size: 30px; color: #ffd76a; margin-top: 6px; letter-spacing: 6px; }
+  #toolbar { height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 12px;
+    background: #1e212b; border-top: 3px solid #f5a623; }
+  .tool { background: #2b2f3c; color: #f2ede3; border: 2px solid #555a6b; border-radius: 6px;
+    padding: 7px 10px; font-size: 13px; cursor: pointer; }
+  .tool small { display: block; color: #ffd76a; font-size: 11px; }
+  .tool.sel { border-color: #f5a623; background: #3a3f52; }
+  .act { margin-left: auto; display: flex; gap: 8px; }
+  .act button { background: #b3402e; color: #fff; border: none; border-radius: 6px;
+    padding: 9px 14px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .act button.alt { background: #4a6fa5; }
+  .act button.ghost { background: #555a6b; }
+  #msg { font-size: 12px; color: #c9c2b2; padding: 0 8px; max-width: 300px; }
+</style>
+</head>
+<body>
+<div id="topbar">
+  <h1>WRECKYARD <span>Build it. Break it. Beat it.</span></h1>
+  <div class="stat">SCORE <b id="scoreVal">0</b></div>
+  <div class="stat">BUDGET <b id="budgetVal">1200</b> cr</div>
+  <div class="stat">PARTS <b id="partsVal">0</b></div>
+  <div class="stat">QUAKE <b id="quakeVal">0</b>/5</div>
+  <div id="phaseBadge">BUILD</div>
+</div>
+<div id="stage">
+  <canvas id="game" width="1280" height="678"></canvas>
+  <div id="goals">
+    <h2>GOALS — beat all three</h2>
+    <ul id="goalList">
+      <li id="goalBridge">○ Bridge the gap — cart crosses to the far cliff</li>
+      <li id="goalHeight">○ Top of the tower above the flag line</li>
+      <li id="goalSurvive">○ 80% of parts still standing after Quake 5</li>
+    </ul>
+  </div>
+  <div id="banner"><h2 id="bannerTitle">TOWER HELD!</h2><p id="bannerText"></p><div class="stars" id="bannerStars"></div></div>
+</div>
+<div id="toolbar">
+  <button class="tool sel" data-part="wood">Wood beam<small>40 cr</small></button>
+  <button class="tool" data-part="steel">Steel beam<small>90 cr</small></button>
+  <button class="tool" data-part="cable">Cable<small>15 cr</small></button>
+  <button class="tool" data-part="balloon">Balloon<small>60 cr</small></button>
+  <button class="tool" data-part="wheel">Wheel<small>50 cr</small></button>
+  <button class="tool" data-part="erase">Erase<small>refund ½</small></button>
+  <span id="msg">Drag from a dot to a dot to place a part. Click empty ground to drop an anchor dot.</span>
+  <div class="act">
+    <button id="btnQuake">QUAKE!</button>
+    <button id="btnBall" class="alt">BALL</button>
+    <button id="btnWind" class="alt">WIND: OFF</button>
+    <button id="btnRebuild" class="ghost">REBUILD</button>
+  </div>
+</div>
+<script src="src/physics.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/world.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
